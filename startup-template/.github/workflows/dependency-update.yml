@@ -1,0 +1,54 @@
+name: Dependency Updates
+
+on:
+  schedule:
+    # Run weekly on Monday at 9 AM UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update-dependencies:
+    name: Update Dependencies
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+      
+      - name: Update npm dependencies
+        run: |
+          npm update
+          npm audit fix
+      
+      - name: Run tests
+        run: npm test
+      
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          commit-message: 'chore: update dependencies'
+          title: '⬆️ Update Dependencies'
+          body: |
+            ## Dependency Updates
+            
+            This PR updates project dependencies to their latest versions.
+            
+            ### Changes
+            - Updated npm packages
+            - Applied security fixes
+            
+            ### Testing
+            - [x] All tests passing
+            - [ ] Manual testing required
+            
+            **Please review the changes and merge if appropriate.**
+          branch: chore/update-dependencies
+          delete-branch: true
+          labels: dependencies, automated

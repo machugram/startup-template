@@ -1,0 +1,64 @@
+# Label configuration for PR auto-labeling
+
+# Source code changes
+'area: frontend':
+  - 'src/components/**/*'
+  - 'src/pages/**/*'
+  - 'src/styles/**/*'
+
+'area: backend':
+  - 'src/api/**/*'
+  - 'src/services/**/*'
+  - 'src/models/**/*'
+
+'area: database':
+  - 'migrations/**/*'
+  - 'prisma/**/*'
+  - 'src/database/**/*'
+
+'area: infrastructure':
+  - '.github/**/*'
+  - 'docker/**/*'
+  - 'Dockerfile'
+  - 'docker-compose.yml'
+  - 'k8s/**/*'
+
+# Documentation
+'documentation':
+  - 'docs/**/*'
+  - '**/*.md'
+  - 'README.md'
+
+# Testing
+'testing':
+  - 'tests/**/*'
+  - '**/*.test.ts'
+  - '**/*.test.js'
+  - '**/*.spec.ts'
+  - '**/*.spec.js'
+
+# Dependencies
+'dependencies':
+  - 'package.json'
+  - 'package-lock.json'
+  - 'requirements.txt'
+  - 'Pipfile'
+  - 'go.mod'
+  - 'Cargo.toml'
+
+# CI/CD
+'ci/cd':
+  - '.github/workflows/**/*'
+
+# Configuration
+'configuration':
+  - '*.config.js'
+  - '*.config.ts'
+  - '.eslintrc*'
+  - '.prettierrc*'
+  - 'tsconfig.json'
+
+# Security
+'security':
+  - '**/*security*'
+  - '**/*auth*'
